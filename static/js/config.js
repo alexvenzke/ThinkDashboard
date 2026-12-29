@@ -583,11 +583,21 @@ class ConfigManager {
         return categories;
     }
 
+    // Group bookmarks by category, in the category order of the current page.
+    // Stable sort: the manual order inside a category is kept. Bookmarks without a
+    // (known) category go last.
+    sortBookmarksByCategory() {
+        const order = new Map((this.bookmarksPageCategories || []).map((cat, i) => [cat.id, i]));
+        const rank = bookmark => order.has(bookmark.category) ? order.get(bookmark.category) : order.size;
+        this.bookmarksData.sort((a, b) => rank(a) - rank(b));
+    }
+
     async saveChanges() {
         try {
             this.settings.updateFromUI(this.settingsData);
             this.settingsData.currentPage = this.pagesData.length > 0 ? this.pagesData[0].id : 1;
 
+            this.sortBookmarksByCategory();
             await this.data.saveBookmarks(this.bookmarksData, this.currentPageId);
             await this.data.saveFinders(this.findersData);
             
@@ -613,6 +623,12 @@ class ConfigManager {
             }
 
             this.originalPagesData = JSON.parse(JSON.stringify(this.pagesData));
+
+            // Rows may have moved (sorted by category): redraw the bookmarks tab
+            this.bookmarks.render(this.bookmarksData, this.bookmarksPageCategories);
+            this.bookmarks.initReorder(this.bookmarksData, (newBookmarks) => {
+                this.bookmarksData = newBookmarks;
+            });
             this.ui.showNotification(this.language.t('config.configSaved'), 'success');
         } catch (error) {
             console.error('Error saving configuration:', error);
