@@ -70,9 +70,15 @@ class ConfigPages {
             ? `<button type="button" class="btn btn-danger" disabled title="${this.t('config.cannotRemoveDefaultPage')}">${this.t('config.remove')}</button>`
             : `<button type="button" class="btn btn-danger" onclick="configManager.removePage(${index})">${this.t('config.remove')}</button>`;
         
+        // Missing locale keys make t() return the key itself, so fall back to English
+        const columnsKey = 'config.pageColumnsPlaceholder';
+        const columnsText = this.t(columnsKey);
+        const columnsLabel = columnsText === columnsKey ? 'Columns (0 = global)' : columnsText;
+
         div.innerHTML = `
             <span class="drag-handle js-drag-handle" title="Drag to reorder">⠿</span>
             <input type="text" id="page-name-${index}" name="page-name-${index}" value="${page.name}" placeholder="${this.t('config.pageNamePlaceholder')}" data-page-id="${page.id}" data-field="name">
+            <input type="number" id="page-columns-${index}" name="page-columns-${index}" min="0" max="6" step="1" style="flex: 0 0 90px; min-width: 0;" value="${page.columns || 0}" title="${columnsLabel}" placeholder="${columnsLabel}" data-page-id="${page.id}" data-field="columns">
             ${removeButton}
         `;
 
@@ -81,6 +87,17 @@ class ConfigPages {
         nameInput.addEventListener('input', (e) => {
             // Update the page object directly via stored reference
             page.name = e.target.value;
+        });
+
+        // Per-page columns override (0 = use global setting)
+        const columnsInput = div.querySelector('input[data-field="columns"]');
+        columnsInput.addEventListener('input', (e) => {
+            const n = Math.max(0, Math.min(6, parseInt(e.target.value, 10) || 0));
+            if (n > 0) {
+                page.columns = n;
+            } else {
+                delete page.columns;
+            }
         });
 
         return div;

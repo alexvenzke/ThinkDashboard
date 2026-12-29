@@ -180,6 +180,7 @@
     "unnamedTheme": "Unnamed Theme",
     "customThemePrefix": "Custom Theme",
     "pageNamePlaceholder": "Page name",
+    "pageColumnsPlaceholder": "Columns (0 = global)",
     "cannotRemoveDefaultPage": "Cannot remove default page",
     "pagePrefix": "Page",
     "hyprModeInfoTitle": "HyprMode Information",

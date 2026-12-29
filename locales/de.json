@@ -180,6 +180,7 @@
     "unnamedTheme": "Unbenanntes Design",
     "customThemePrefix": "Benutzerdefiniertes Design",
     "pageNamePlaceholder": "Seitenname",
+    "pageColumnsPlaceholder": "Spalten (0 = global)",
     "cannotRemoveDefaultPage": "Standardseite kann nicht entfernt werden",
     "pagePrefix": "Seite",
     "hyprModeInfoTitle": "HyprMode-Informationen",
