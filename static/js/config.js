@@ -203,6 +203,8 @@ class ConfigManager {
 
         const addBookmarkBtn = document.getElementById('add-bookmark-btn');
         if (addBookmarkBtn) addBookmarkBtn.addEventListener('click', () => this.addBookmark());
+        const sortBookmarksBtn = document.getElementById('sort-bookmarks-btn');
+        if (sortBookmarksBtn) sortBookmarksBtn.addEventListener('click', () => this.sortBookmarksAndRender(true));
 
         const addFinderBtn = document.getElementById('add-finder-btn');
         if (addFinderBtn) addFinderBtn.addEventListener('click', () => this.addFinder());
@@ -584,12 +586,26 @@ class ConfigManager {
     }
 
     // Group bookmarks by category, in the category order of the current page.
-    // Stable sort: the manual order inside a category is kept. Bookmarks without a
-    // (known) category go last.
-    sortBookmarksByCategory() {
+    // Stable sort: the manual order inside a category is kept, unless byName is set,
+    // which additionally sorts alphabetically inside each category. Bookmarks without
+    // a (known) category go last.
+    sortBookmarksByCategory(byName = false) {
         const order = new Map((this.bookmarksPageCategories || []).map((cat, i) => [cat.id, i]));
         const rank = bookmark => order.has(bookmark.category) ? order.get(bookmark.category) : order.size;
-        this.bookmarksData.sort((a, b) => rank(a) - rank(b));
+        this.bookmarksData.sort((a, b) => {
+            const diff = rank(a) - rank(b);
+            if (diff !== 0 || !byName) return diff;
+            return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base', numeric: true });
+        });
+    }
+
+    // Sort button: reorder and redraw; persisted with the normal Save
+    sortBookmarksAndRender(byName) {
+        this.sortBookmarksByCategory(byName);
+        this.bookmarks.render(this.bookmarksData, this.bookmarksPageCategories);
+        this.bookmarks.initReorder(this.bookmarksData, (newBookmarks) => {
+            this.bookmarksData = newBookmarks;
+        });
     }
 
     async saveChanges() {

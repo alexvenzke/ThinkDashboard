@@ -89,6 +89,7 @@
     "addPage": "ページを追加",
     "addCategory": "カテゴリを追加",
     "addBookmark": "ブックマークを追加",
+    "sortBookmarks": "Sort by category and name",
     "addFinder": "検索エンジンを追加",
     "backupDescription": "データをエクスポート",
     "backupInfoTitle": "バックアップ情報",
