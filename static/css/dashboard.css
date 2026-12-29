@@ -1,4 +1,11 @@
 /* Dashboard Styles */
+
+/* Tunable layout spacing */
+:root {
+    --space-bookmark-pad: 0.2rem;   /* vertical padding of a bookmark row (was 0.5rem) */
+    --space-bookmark-gap: 0.25rem;  /* gap between bookmark rows (was 0.5rem) */
+    --space-title-gap: 1.5rem;      /* gap between page title and first category heading */
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -170,27 +177,31 @@ body {
 }
 
 .dashboard-grid.columns-1 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .dashboard-grid.columns-2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .dashboard-grid.columns-3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .dashboard-grid.columns-4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .dashboard-grid.columns-5 {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .dashboard-grid.columns-6 {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.title-wrapper {
+    margin-bottom: var(--space-title-gap);
 }
 
 /* Category */
@@ -227,7 +238,7 @@ body {
 .bookmarks-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-bookmark-gap);
     min-width: 0; /* Allow flex items to shrink below content size */
 }
 
@@ -241,7 +252,7 @@ body {
     font-weight: var(--font-weight-semibold);
     transition: all 0.3s ease;
     position: relative;
-    padding: 0.5rem 0;
+    padding: var(--space-bookmark-pad) 0;
     color: var(--text-primary);
     max-width: 100%; /* Ensure bookmark doesn't exceed parent width */
 }
