@@ -4,7 +4,7 @@
 :root {
     --space-bookmark-pad: 0.2rem;   /* vertical padding of a bookmark row (was 0.5rem) */
     --space-bookmark-gap: 0.25rem;  /* gap between bookmark rows (was 0.5rem) */
-    --space-title-gap: 1.5rem;      /* gap between page title and first category heading */
+    --space-title-gap: 2.75rem;      /* gap between page title and first category heading */
 }
 * {
     box-sizing: border-box;
@@ -53,7 +53,7 @@ body {
 }
 
 .container {
-    max-width: 80%;
+    max-width: 92%;
     width: 100%;
     margin: 0 auto;
     padding: 0 2rem;
@@ -62,13 +62,13 @@ body {
 /* Optional: Set a reasonable max width for ultra-wide screens */
 @media (min-width: 1920px) {
     .container {
-        max-width: 70%;
+        max-width: 88%;
     }
 }
 
 @media (min-width: 2560px) {
     .container {
-        max-width: 60%;
+        max-width: 80%;
     }
 }
 
