@@ -1,0 +1,35 @@
+name: Watch upstream
+
+permissions:
+  contents: read
+  issues: write
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare with upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote add upstream https://github.com/MatiasDesuu/ThinkDashboard.git
+          git fetch upstream main
+          behind=$(git rev-list --count HEAD..upstream/main)
+          echo "behind=$behind"
+          [ "$behind" -eq 0 ] && exit 0
+          title="Upstream has $behind new commit(s)"
+          existing=$(gh issue list --state open --search "Upstream has in:title" --json number --jq '.[0].number // empty')
+          body=$(git log --oneline HEAD..upstream/main | head -30)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$title" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
