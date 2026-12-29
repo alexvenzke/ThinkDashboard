@@ -47,6 +47,10 @@ body {
     padding-bottom: 0;
 }
 
+.title-wrapper {
+    margin-bottom: var(--space-title-gap);
+}
+
 .dashboard-section.section-content {
     padding-top: 0;
     padding-bottom: 3rem; /* Increased to make room for search button */
