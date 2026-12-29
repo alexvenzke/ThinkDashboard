@@ -168,17 +168,16 @@ body {
 }
 
 /* Dashboard Grid
-   --cols is the wanted column count (set by .columns-N). The track minimum is the
-   larger of an equal share and a width that fits ~16 characters of bookmark text,
-   so on narrow containers fewer columns are used and categories wrap to a new row
-   instead of truncating bookmark names. */
+   --cols is the wanted column count (set by .columns-N, already limited by JS to the
+   number of categories). Each column is as wide as its longest bookmark name
+   (max-content), columns are spread over the full width, and only if the total does
+   not fit do the widest columns shrink (ellipsis). No wrapping into extra rows. */
 .dashboard-grid {
     --cols: 3;
-    --grid-gap: 3rem;
-    --col-min: calc(var(--font-size-bookmark) * 10 + 1rem);
     display: grid;
-    gap: var(--grid-gap);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--col-min), calc((100% - (var(--cols) - 1) * var(--grid-gap)) / var(--cols)))), 1fr));
+    gap: 1.5rem 2rem;
+    grid-template-columns: repeat(var(--cols), minmax(0, max-content));
+    justify-content: space-between;
     width: 100%;
     max-width: 100%;
 }
