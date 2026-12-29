@@ -32,6 +32,9 @@ type Category struct {
 type Page struct {
 	ID   int    `json:"id"`   // Numeric ID matching the file number (bookmarks-1.json = id: 1)
 	Name string `json:"name"` // Editable page name
+
+	// Columns overrides the global columnsPerRow for this page (1-6). 0/missing = use global.
+	Columns int `json:"columns,omitempty"`
 }
 
 type PageWithBookmarks struct {
