@@ -314,10 +314,23 @@ class Dashboard {
         this.updatePageTabsVisibility();
 
         // Apply columns setting
+        this.applyColumns();
+    }
+
+    // Effective columns = min(page.columns || global columnsPerRow, rendered categories), clamped to 1-6.
+    // Called on settings apply and after every render, so it follows page changes.
+    applyColumns() {
         const grid = document.getElementById('dashboard-layout');
-        if (grid) {
-            grid.className = `dashboard-grid columns-${this.settings.columnsPerRow}`;
+        if (!grid) return;
+
+        const page = this.pages && this.pages.find(p => p.id === this.currentPageId);
+        let columns = parseInt((page && page.columns) || this.settings.columnsPerRow, 10) || 3;
+        const categoryCount = grid.children.length;
+        if (categoryCount > 0) {
+            columns = Math.min(columns, categoryCount);
         }
+        columns = Math.max(1, Math.min(6, columns));
+        grid.className = `dashboard-grid columns-${columns}`;
     }
 
     // Helper to find the header container used across different templates/layouts
@@ -501,6 +514,9 @@ class Dashboard {
             const categoryElement = this.createCategoryElement(uncategorizedCategory, uncategorizedBookmarks);
             container.appendChild(categoryElement);
         }
+
+        // Recompute columns for the categories actually rendered
+        this.applyColumns();
 
         // Update search component with current data
         this.updateSearchComponent();
