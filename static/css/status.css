@@ -15,7 +15,14 @@
 }
 
 /* Status colors for different themes */
+/* Online is the normal state: no colour. Only offline/checking stand out. */
 .bookmark-link.status-online {
+    color: var(--text-primary);
+}
+
+/* Hover / keyboard selection use the accent colour (offline stays red) */
+.bookmark-link:not(.status-offline):hover,
+.bookmark-link.keyboard-selected:not(.status-offline) {
     color: var(--accent-success);
 }
 
@@ -41,7 +48,7 @@
 
 /* Online status ping time */
 .bookmark-link.status-online .status-text {
-    color: var(--accent-success);
+    color: var(--text-secondary);
 }
 
 /* Offline status text */
